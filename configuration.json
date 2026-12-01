@@ -3,7 +3,10 @@
         "width": 90,
         "log-file": "log.txt",
         "timestate": false,
-        "endtype": "datetime"
+        "endtype": "datetime",
+        "event": {
+            "open-opt": true
+        }
     },
     "categories": {
         "choices": [

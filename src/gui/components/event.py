@@ -14,26 +14,28 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
     id_ = uuid.uuid4()
     logging.debug(f"[Event {id_}] User opened a new event frame from {calId} calendar")
     frame = tk.Frame(root)
+    for i in range(6):
+        frame.columnconfigure(i, weight=1)
     propertiesHolder = {}
 
     # title and classification
     titleFrame = makeSummaryFrame(frame, propertiesHolder, id_)
     # to be able to display the title in real time
     eventHolder["titleEntry"] = propertiesHolder["titleEntry"]
-    titleFrame.grid(row=0, column=0, sticky=(tk.W, tk.N))
+    titleFrame.grid(row=0, column=0, columnspan=3, sticky=(tk.W, tk.N))
 
     classificationFrame = makeClassificationFrame(frame, propertiesHolder, id_)
     # classificationFrame.grid(row=0, column=1, sticky=(tk.W, tk.N))
 
     # start, end and duration
     dtStartFrame = makeDtFrame(frame, "start", propertiesHolder, id_)
-    dtStartFrame.grid(row=1, rowspan=2, column=0, sticky=[tk.W, tk.N])
+    dtStartFrame.grid(row=1, rowspan=2, column=0, columnspan=3, sticky=[tk.W, tk.N])
 
     dtEndFrame = makeDtFrame(frame, "end", propertiesHolder, id_)
-    dtEndFrame.grid(row=1, column=3, sticky=[tk.W])
+    dtEndFrame.grid(row=1, column=4, columnspan=2, sticky=[tk.W])
 
     durationFrame = makeDurationFrame(frame, propertiesHolder, id_)
-    durationFrame.grid(row=2, column=3)
+    durationFrame.grid(row=2, column=4, columnspan=2, sticky=(tk.W))
 
     # let the user choose between datetime and duration
     endMode = tk.StringVar(value=configuration["general"]["endtype"])
@@ -47,9 +49,9 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
     toggleEnd()
 
     dtendButton = ttk.Radiobutton(frame, text="to ", value="datetime", variable=endMode, command=toggleEnd)
-    dtendButton.grid(row=1, column=2)
+    dtendButton.grid(row=1, column=3)
     durationButton = ttk.Radiobutton(frame, text="for ", value="duration", variable=endMode, command=toggleEnd)
-    durationButton.grid(row=2, column=2)
+    durationButton.grid(row=2, column=3)
 
 
     timestate = tk.BooleanVar(value=configuration["general"]["timestate"])
@@ -70,18 +72,18 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
     toggleTime()
 
     timeButton = tk.Button(frame, textvariable=timestateText, command=toggleTime)
-    timeButton.grid(row=4, column=0, columnspan=2)
+    timeButton.grid(row=4, column=3)
 
     # location and priority
     locationFrame = makeLocationFrame(frame, propertiesHolder, id_)
-    # locationFrame.grid(row=5, column=0, sticky=[tk.W])
+    locationFrame.grid(row=5, column=0, sticky=(tk.W))
 
     priorityFrame = makePriorityFrame(frame, propertiesHolder, id_)
-    # priorityFrame.grid(row=5, column=1, sticky=[tk.W])
+    priorityFrame.grid(row=5, column=5, sticky=(tk.W))
 
     # categories
     categoriesFrame = makeCategoriesFrame(frame, propertiesHolder, id_)
-    # categoriesFrame.grid(row=6, column=0, columnspan=2, sticky=[tk.W])
+    categoriesFrame.grid(row=6, column=0, columnspan=6, sticky=(tk.W))
 
     # organizer and attendees
     # attachment
@@ -90,30 +92,53 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
 
     # description
     descriptionFrame = makeDescriptionFrame(frame, propertiesHolder, id_)
-    # descriptionFrame.grid(row=8, column=0, columnspan=2, sticky=(tk.W))
+    descriptionFrame.grid(row=8, column=0, columnspan=5, sticky=(tk.W))
+
     # optional
-        # rrule
-        # transp and geo
-    transpFrame = makeTranspFrame(frame, propertiesHolder, id_)
-    transpFrame.grid(row=10, column=0)
-    geoFrame = makeGeoFrame(frame, propertiesHolder, id_)
-    # geoFrame.grid(row=12, column=0)
-        # status
-    statusFrame = makeStatusFrame(frame, propertiesHolder, "event", id_)
-    # statusFrame.grid(row=5, column=0)
-        # url
-        # comment
-    commentFrame = makeCommentFrame(frame, propertiesHolder, id_)
-    # commentFrame.grid(row=13, column=0)
+    hiddableFrame = tk.Frame(frame)
+    for i in range (6):
+        hiddableFrame.columnconfigure(i, weight=1)
+    optionState = tk.BooleanVar(value=configuration["general"]["event"]["open-opt"])
+    def toggleHiddableFrame():
+        actual = not optionState.get()
+        if (actual):
+            hiddableFrame.grid()
+        else:
+            hiddableFrame.grid_remove()
+        optionState.set(actual)
+    frame.grid(row=9, column=0, columnspan=6, sticky=(tk.N, tk.S, tk.E, tk.W))
 
-    fbtFrame = makeFreeBusyFrame(frame, propertiesHolder, id_)
-    fbtFrame.grid(row=13, column=0, columnspan=3)
+    # rrule
 
+    # transp and geo
+    transpFrame = makeTranspFrame(hiddableFrame, propertiesHolder, id_)
+    transpFrame.grid(row=0, column=0, columnspan=4, sticky=(tk.W))
+
+    geoFrame = makeGeoFrame(hiddableFrame, propertiesHolder, id_)
+    geoFrame.grid(row=0, column=4, columnspan=2, sticky=(tk.W))
+
+    # status
+    statusFrame = makeStatusFrame(hiddableFrame, propertiesHolder, "event", id_)
+    statusFrame.grid(row=1, column=0, columnspan=6, sticky=(tk.W))
+    # url
+    # comment
+    commentFrame = makeCommentFrame(hiddableFrame, propertiesHolder, id_)
+    commentFrame.grid(row=4, column=0, columnspan=6, sticky=(tk.W))
+
+    # resources
     resourcesFrame = makeResourceFrame(frame, propertiesHolder, id_)
     # resourcesFrame.grid(row=15, column=0)
-    # cancel and confirm
+    hiddableFrame.grid(row=10, column=0, columnspan=6, sticky="nsew")
+
+    toggleFrameButton = tk.Button(
+        frame,
+        text="Show more details" if not optionState.get() else "Show less details",
+        command=toggleHiddableFrame
+    )
+    toggleFrameButton.grid(row=16, column=3)
+
     cancelButton = tk.Button(frame, text="Cancel")
-    cancelButton.grid(row=16, column=0)
+    cancelButton.grid(row=16, column=1)
     def createEvent():
         logging.debug(f"[Event {id_}] User clicked on confirm or modify button")
         now = datetime.now()
@@ -124,6 +149,8 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
             else:
                 end = propertiesHolder["getDuration"]()
 
+            options = optionState.get()
+
             event = Vevent(
                 now,
                 title=propertiesHolder["getSummary"](),
@@ -132,30 +159,32 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
                 classification=propertiesHolder["getClassification"](),
                 created=now,
                 description=propertiesHolder["getDescription"](),
-                geo=propertiesHolder["getGeo"](),
-                lastmod=now,
+                geo=propertiesHolder["getGeo"]() if options else None,
+                lastmod=None,
                 location=propertiesHolder["getLocation"](),
                 organizer=None,
                 priority=propertiesHolder["getPriority"](),
                 seq=None,
-                status=propertiesHolder["getStatus"](),
-                transp=propertiesHolder["getTransp"](),
+                status=propertiesHolder["getStatus"]() if options else None,
+                transp=propertiesHolder["getTransp"]() if options else None,
                 attach=propertiesHolder["getAttachment"](),
                 attendee=None,
                 categories=propertiesHolder["getCategories"](),
-                comment=propertiesHolder["getComment"](),
+                comment=propertiesHolder["getComment"]() if options else None,
                 contact=None,
-                resources=propertiesHolder["getResources"](),
+                resources=propertiesHolder["getResources"]() if options else None,
                 url=None
             )
             logging.debug(f"[Event {id_}] User successfully created {propertiesHolder["titleEntry"].get()} event")
+            print("-"*25)
             print(event)
+            print("-"*25)
             return event
         except:
             logging.error(f"[Event {id_}] Unable to create {id_} event")
             return None
     eventHolder["getValue"] = createEvent
     confirmButton = tk.Button(frame, text="Check the event")
-    confirmButton.grid(row=9, column=1)
+    confirmButton.grid(row=16, column=5)
 
     return frame

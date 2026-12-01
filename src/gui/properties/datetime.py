@@ -8,7 +8,7 @@ from TkToolTip import ToolTip
 def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
     frame = tk.Frame(root)
 
-    label = tk.Label(frame, text="Duration: ")
+    label = tk.Label(frame, text="")
     label.grid(row=0, column=0)
 
     def checkInput(value: str, scale: str) -> bool:
@@ -134,7 +134,7 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame
     if (typename not in ["start", "end", "created", "completed", "due"]):
         logging.error(f"[Component {componentId}] {typename} is not a valid typename value for datime frame creation (should be \"start\", \"end\", \"created\", \"completed\" or \"due\")")
 
-    labeltext = "From" if typename == "start" else ""
+    labeltext = "From " if typename == "start" else ""
     label = tk.Label(frame, text=labeltext)
     label.grid(row=0, column=0)
 
@@ -271,7 +271,7 @@ def makeTranspFrame(root: tk.Frame, valueHolder: dict, componentId: uuid) -> tk.
         except:
             logging.error(f"Unable to create transp")
             return None
-    valueHolder["getValue"] = getTransp
+    valueHolder["getTransp"] = getTransp
 
     return frame
 

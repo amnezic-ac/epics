@@ -278,43 +278,52 @@ def makeDescriptionFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid
     - tk.Frame: the newly created description frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
-    # only description textbox needs to be resized on window resizing
-    frame.rowconfigure(1, weight=1)
-    frame.columnconfigure(1, weight=1)
+    frame = tk.LabelFrame(root, text="Description")
 
-    textWidget = tk.Text(frame)
-    textWidget.grid(row=0, rowspan=2, column=0)
-
-    altrepEntry = ttk.Entry(frame)
-    altrepEntry.grid(row=0, column=1)
-
-    languageCombobox = ttk.Combobox(
+    textWidget = tk.Text(
         frame,
-        values=[value[1] for value in configuration["language"]["choices"]],
-        height=10,
-        state=["readonly"]
+        height=configuration["description"]["height"],
+        width=configuration["description"]["width"]
     )
-    # avoid selected item to be blue highlighted
-    languageCombobox.bind('<<ComboboxSelected>>', lambda e: e.widget.selection_clear())
-    languageCombobox.grid(row=1, column=1)
+    textWidget.grid(row=0, column=0, columnspan=2)
+
+    # hold the information if parameters frame exist and are displayed
+    state = tk.BooleanVar(value=False)
+    languageDict = {}
+    languageFrame = None
+    altrepDict = {}
+    altrepFrame = None
+
+    def toggleParameterFrame(event):
+        # nonlocal let the two frames be created only if needed
+        nonlocal languageFrame
+        nonlocal altrepFrame
+        # reverse the boolean value if label is clicked
+        actual = not state.get()
+        if (actual):
+            if (not languageFrame):
+                altrepFrame = makeAlternativeRepresentationFrame(frame, altrepDict, "title")
+                altrepFrame.grid(row=1, column=1, sticky="nsew")
+                languageFrame = makeLanguageFrame(frame, languageDict)
+                languageFrame.grid(row=2, column=1, sticky="nsew")
+            altrepFrame.grid()
+            languageFrame.grid()
+        else:
+            altrepFrame.grid_remove()
+            languageFrame.grid_remove()
+        state.set(actual)
+    textWidget.bind('<Double-1>', toggleParameterFrame)
 
     def getDescription():
         try:
-            text = textWidget.get('1.0', 'end').strip()
-            if (not text):
+            text = textWidget.get('1.0', 'end')
+            if (not text or not text.strip()):
                 return None
 
-            language = None
             text = text.strip()
-            for [key, value] in configuration["language"]["choices"]:
-                if (value == languageCombobox.get()):
-                    language = key
-                    break
-            altrep = altrepEntry.get()
-            description = None
-            description = Description(text, altrep, language)
-            return description
+            language = None if not state.get() else languageDict["getValue"]()
+            altrep = None if not state.get() else altrepDict["getValue"]()
+            return Description(text, altrep, language)
         except:
             logging.debug(f"[Component {componentId}] Unable to create description object")
             return None
