@@ -220,3 +220,6 @@ __marimo__/
 log.txt
 *.ics
 tmp/
+*.aux
+*.out
+*.toc

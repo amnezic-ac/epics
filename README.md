@@ -1,20 +1,30 @@
-Epics est un logiciel permettant de créer et modifier des calendriers numériques, aussi appelés _ICalendars_, à travers une interface graphique mais aussi une intégration complète dans une stack Python. Ce projet est un projet personnel qui a pour but d'apporter plus de flexibilité et de personnalisation (pour la partie interface utilisateur) que [py-icalendar](https://icalendar.org/) mais aussi de m'apprendre à lire de la documentation RFC. Les calendriers numériques sont stockés dans des fichiers ICS dont la syntaxe est déterminée par la [RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545).
+# EPICS
 
-Un Ical permet de créer et partager des _composantes_ de 4 types:
-- alarme
-- évènement
-- temps libre/occupé: permet d'indiquer si l'on peut rajouter une composante sur une plage horaire spécifique
-- journal: désigne comme une note ou un commentaire que l'on fait sur une journée
-- tâche
-Pour plus d'explications sur les différentes composantes, veuillez vous reporter au fichier ICS\_format\_explained.md.
+### Description générale
+Epics est un logiciel à destination des particuliers et des PME pour gérer des calendriers numériques. Il est possible de créer des calendriers, de modifier des calendriers déjà existants et de exporter pour être partagés. Ces calendriers pourront ensuite être importés vos calendriers sur vos différents appareils. Epics ne prétend pas remplacer des outils tels qu'Outlook ou les calendriers sur Android ou IOS, mais c'est un logiciel qui propose deux intérêts:
+- gratuit, local et open-source: permet d'assurer une souveraineté sur ses données
+- haute personnalisation: l'utilisateur peut personnaliser le logiciel afin qu'il réponde à ses besoins techniques mais aussi modifier l'apparence, et tout ça à partir du fichier de configuration
 
-Ce programme possède un fichier de configuration qui permet de déterminer un certain nombre de règles et de possibilités pour d'une part respecter la RFC, indispensable à son utilisation globale et sur des logiciels utilisants des Icals, d'autres part pour simplifier la création de ces calendriers numériques pour l'utilisateur final. Ce paragraphe s'adresse aux développeurs, les choix proposés pouvant être modifiés directement depuis l'interface utilisateur. Le fichier "default_configuration.json" contient l'ensemble des règles qui s'appliquent aux différents éléments du logiciel, c'est à dire:
-- les règles de conformance à la RFC 5545: ce sont majoritairement les éléments qui ne peuvent prendre qu'un nombre fini de valeurs (indication de participation à un évènement, la classification d'un évènement); ces listes peuvent être modifiées mais les nouveaux éléments apportés pourraient ne pas être correctement interprétés par les logiciels tiers utilisés
-- les règles graphiques: couleurs, agencement, détails graphiques
-- règles de comportement: désigne les éléments qui doivent un certain comportement dont ce dernier ne peut être déterminé à l'avance (par exemple: un évènement peut durer toute la journée (comme un anniversaire) rendant l'heure inutile mais peut être vitale (comme une réunion))
+Il dispose d'une interface graphique pour une utilisation classique mais peut aussi être utilisé comme un module Python pour une intégration dans des automatisations. La documentation complète de l'interface graphique est disponible sur le PDF et celle du module sur une page Web qui seront disponible une fois la version 1.0 sortie.
 
+### Utilisation technique
+Epics permet de créer des fichier Icalendars en suivant la norme [RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545). Comme dit précédemment, epics peut être utilisé dans un workflow Python en tant que module, après avoir exécuté la commande `pip install -r requirements.txt`.
 
-Les choses qui restent à faire:
-- [ ] pour FBTYPE: il faudra gérer le duo UTC/Period
-- [ ] comprendre pq `Resources.__str__()` ne fonctionne pas
-- [ ] dans un notebook, les notes doivent avoir le titre du summary
+Ce projet est un projet personnel qui ne cherche pas à rivaliser avec les géants de tech ni se placer comme remplacement d'outils déjà existants mais comme un outil en plus qui se démarque par sa haute personnalisation et modularité, comme une sur-couche notamment du module Python [py-icalendar](https://icalendar.org/) déjà existant.
+
+### TODO
+Voici la liste des fonctionnalités ou correctifs qui sont prévus pour les futures versions:
+- fonctionnalités:
+    * [ ] mettre en place la personnalisation des textes
+    * [ ] mettre en place les différentes langues possibles
+    * [ ] permettre à l'utilisateur de vérifier la validité d'un fichier ics
+    * [ ] gérer les fuseaux horaires
+    * [ ] ajouter les alarmes
+    * [ ] ajouter les journaux
+    * [ ] ajouter les tâches
+- correctifs:
+    * [ ] améliorer l'interface utilisateur
+    * [ ] comprendre pq `Resources.__str__()` ne fonctionne pas
+- autres:
+    * [ ] générer la documentation utilisateur graphique
+    * [ ] générer la documentation utilisateur Python
