@@ -1,0 +1,201 @@
+\usepackage{verbatim}
+
+%% README
+\begin{comment}
+    IF YOU DISPLAY CODE OR MATH PLOTS, USE THE '-shell-escape' COMPILATION OPTION
+    This file is a template for LaTeX document. To create a pdf file, you need to compile the tex file but use :
+    pdflatex -shell-escape file.tex
+        -> you can remove -shell-escape if you don't use neither minted neither tizk neither pfgplots
+
+    All the lines beginning by %% are commented lines to explain the code to the user (file wont' compile if you delete both %)
+    All the lines beginning by % are lines containing a package : some things in LaTeX need macros to be made and macros are imported by the :
+    \usepackage{macro name}
+    So, to use a package, just delete the % at the beginning of the line
+    For each package, a comment section will describe what is the goal of the current package and how to use it. A single \% line will be display above it to make a sum up.
+    If you need more information about a specific package, check the documentation on https://ctan.org/pkg/<package name>
+
+    Some lines can't be deleted, otherwise the file won't compile. It's always mentionned when it's the case.
+
+    Here is the required packages to be able to compile this file to a pdf file :
+        - texlive-core (pdflatex)
+        - texlive-latexextra
+        - texlive-lang
+        - texlive-fontsextra
+        - texlive-science
+        - texlive-pictures
+        - python-pygments (to install with python)
+        (warning: these are names on Arch but name could defer from other package manager (i.e apt))
+\end{comment}
+
+%% Macros import section
+    %% multiline comment package
+    \usepackage{verbatim}
+    \begin{comment}
+        Your multiple lines comment
+    \end{comment}
+
+    %% language used
+    \usepackage[french]{babel}
+    % \usepackage{polyglossia}
+    % \setdefaultlanguage{french}
+    %% font used
+    \usepackage{fontspec}
+    \setmainfont{Latin Modern Roman}
+    %\usepackage{mathptmx} % for a better font if not a scientific document
+
+    %% size and format of the page (european format)
+    \usepackage[a4paper, margin=2.5cm]{geometry}
+    %% set space between lines
+    \usepackage{setspace}
+    \onehalfspacing
+    %% justify content and add 1cm to the beginning of a paragraph
+    \setlength{\parindent}{1cm}
+
+    %% to include images
+    \usepackage{graphicx}
+    \begin{comment}
+        Usage :
+        \begin{figure}[h]
+            \centering (not necessary but it's prettier)
+            \includegraphics[scale=(1 by default)]{path to the image/imageName.extension}
+            \if you want to put another image side to side, just add a line like the previous
+            \caption[alternative description (displayed in error cases)]{picture(s) in a nutshell} (not necessary but it's useful) (won't compile if missing)
+        \end{figure}
+    \end{comment}
+
+    %% to include links
+    \usepackage[pdfnewwindow=true, colorlinks=true, linkcolor=black, pdfborder={0 0 1}, linkbordercolor={0 0 0}, urlcolor=blue, citecolor=blue]{hyperref} % you can delete `[hidelinks]` to make links more visible
+    \begin{comment}
+        Usage :
+        For an external link:
+        \href{the complete link}{the display text}
+        or if you want to show the complete link, just use 
+        \url{the complete link}
+        For an internal link (aka cross referencing)
+        \label{uniq text} on the thing you want to refer
+        \\[name]ref{label} where you want to put the ref (use name if you want to display the name of the section, subsection, part...)
+    \end{comment}
+
+    %% Color package
+    \usepackage[dvipsnames]{xcolor}
+    \begin{comment}
+        Package to use colors in the document.
+        Usage :
+        - \textcolor{COLOR}{TEXT}
+        - {\color{COLOR} TEXT}
+    \end{comment}
+
+    %% Customization for header and footer of the page
+        \usepackage{fancyhdr, lastpage}
+        \pagestyle{fancy}
+        %% to reset the default options
+        \fancyhead{}
+        \fancyfoot{}
+        %% header
+        % even
+        % \fancyhf[ECH]{even}
+        \fancyhf[ELH]{\leftmark}
+        \fancyhf[ERH]{\rightmark}
+
+        %odd
+        % \fancyhf[OCH]{odd}
+        \fancyhf[ORH]{\leftmark}
+        \fancyhf[OLH]{\rightmark}
+
+        %% footer
+        % even
+        \fancyhf[ELF]{Page \thepage/\pageref{LastPage}}
+        \fancyhf[ECF]{\mytitle}
+        \fancyhf[ERF]{\myauthor}
+        % odd
+        \fancyhf[ORF]{Page \thepage/\pageref{LastPage}}
+        \fancyhf[OCF]{\mytitle}
+        \fancyhf[OLF]{\myauthor}
+
+    %% to display code
+    %% need to compile with `-shell-escape` option --> pdflatex -shell-escape file.tex
+    %% code coloration made by pygments installed with python
+    \usepackage{minted}
+    \begin{comment}
+        Usage :
+        \begin{minted}{language}
+            your code
+        \end{minter}
+    \end{comment}
+
+    %% to make "box color"
+    \usepackage{tcolorbox}
+    \begin{comment}
+        Note : need to be used with the xcolor package (on line 58)
+        Usage :
+        \begin{tcolorbox}[colback=COLOR,colframe=COLOR,title=TITLE]
+            TEXT
+        \end{tcolorbox}
+
+        --> colback : the background color of TEXT
+        --> colframe : the background color of TITLE
+
+        syntax of color : color1!Percentage of color1!...!color n-1!Percentage of color	n-1!color n
+    \end{comment}
+
+
+    %% to use maths and other sciences symbols (cf https://www.cmor-faculty.rice.edu/~heinken/latex/symbols.pdf) (
+    \usepackage{amssymb,amsmath,amsfonts}
+
+    %% Math plot package
+    \usepackage{tikz, pgfplots}
+    \pgfplotsset{compat=newest}
+    \begin{comment}
+        Let the user make math plot inside the pdf file
+        Usage :
+        For math graphs
+        \begin{tikzpicture}
+            \begin[OPTIONS]{axis}
+                \addplot[OPTIONS]{function}
+                or
+                \addplot3[OPTIONS]{function]
+            \end{axis}
+        \end{tikzpicture}
+
+        addplot3 make 3D plot (tip : use the "surf" option)
+
+        To customize your plot, you can use options. They have to be put in the [OPTIONS] and have to be separated by a comma.
+        They could be separated by a comma and a newline.
+
+        For flowchart:
+        \begin{tikzpicture}
+            \node[option (possibly none)] (name) {what's displayed (possibly empty)};
+            ...
+            \node[option (possibly none)] (name) {what's displayed (possibly empty)};
+
+            \path[style if needed]
+            (first node) edge[options if needed] node[options if needed] {caption if needed} (second node);
+        \end{tikzpicture}
+
+        Note : to make the compilation faster, you can use the -shell-escape option of pdflatex when compiling the document : pdflatex -shell-escape filename.tex
+        In addition, you'll have each plot in a separated pdf file. To do this, uncomment the two lines next the end of the comment section
+    \end{comment}
+    \usepgfplotslibrary{external}
+    \usetikzlibrary{external, positioning, calc, arrows.meta}
+    %% to import plots from a tikzpictures.tex file
+    %\input{tikzpictures.tex}
+    %% once done, export plots into Tikzpictures folder
+    %\tikzexternalize[prefix=Tikzpictures/]
+
+    %% Have to find the goal of it
+    \let\oldemptyset\emptyset
+
+    %% to compile multiple tex files into one pdf file
+    % \include{file1}       %% compile file1.tex and insert it into the main doc if there is no \includeonly{}
+    % \includeonly{file2}   %% compile file2.tex only and not the \include{}
+    \usepackage{pdfpages}
+    
+    %% for the beauty
+    \usepackage{microtype}
+
+    %% in case of lua code usage (won't compile without lualatex compiler)
+    \usepackage{luacode}
+
+    %% let the document be in dark mode if it was activated on the compilation's machine
+    \usepackage{darkmode}
+    \IfDarkModeTF {\enabledarkmode} {\disabledarkmode}

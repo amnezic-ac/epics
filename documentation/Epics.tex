@@ -1,0 +1,49 @@
+\documentclass[12px, twoside, a4paper]{article}
+    %% import packages from a specific file
+    %% usually into ~/<repo path>/Templates
+        \input{latexPackages}
+
+        %% in case of lua code usage (won't compile without lualatex compiler)
+        \usepackage{luacode}
+        %% more information on the official doc: https://www.lua.org/manual/5.1/
+        %% to compile with pdflatex, comment the previous \usepackage{} and all the lua environments
+
+    %% Commands section :
+        %% User can create their own commands
+        %% to be able to use the author and the title in the document (optional)
+        \newcommand{\myauthor}{Amnézic}
+        \newcommand{\mytitle}{Epics documentation}
+
+	\hypersetup{
+		pdftitle={\mytitle},
+		% pdfsubject={compilation},
+		pdfauthor={\myauthor},
+		% pdfkeywords={Your PDF keywords}
+	}
+
+%% Document begin here
+%% won't compile if at least one of these three next line is deleted
+%% but you can add nothing between the brackets to leave it blank
+\author{\myauthor}	% cf new commands section
+\date{2026}		% could be change
+\title{Epics}	% cf new command section
+
+\begin{document}
+%% disable page numbering for title page
+\pagenumbering{gobble}
+\maketitle
+\newpage
+%% not necessary
+%% compile twice the first time to display table of content if used
+\pagenumbering{roman}
+\tableofcontents
+%% put the last date of compilation at the bottom of the last TOC page
+\vspace*{\fill}
+\begin{luacode*}
+    -- tex.print(os.date("%Y-%m-%d %H:%M:%S" .. os.difftime(os.date(), os.date("*t"))))
+    tex.print("Last file compilation: " .. os.date("%Y-%m-%d %H:%M:%S"))
+\end{luacode*}
+\newpage
+\pagenumbering{arabic}
+
+\end{document}
