@@ -35,14 +35,15 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> tk.Frame:
     components = []
 
     # frame that will contain feature buttons
-    main = ttk.Frame(notebook)
+    main = tk.Frame(notebook)
+    main.columnconfigure(0, weight=1)
 
     # frame for letting the user type the calendar name
     calendarTitleFrame = ttk.LabelFrame(main, text="Calendar name")
     calendarTitle = tk.StringVar()
     calendarTitleEntry = ttk.Entry(calendarTitleFrame, textvariable=calendarTitle)
     calendarTitleEntry.grid()
-    calendarTitleFrame.grid()
+    calendarTitleFrame.grid(row=0, column=0)
 
     # let the user open a new event
     def addEvent():
@@ -58,7 +59,7 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> tk.Frame:
             notebook.tab(eventFrame, text=eventHolder["titleEntry"].get())
         eventHolder["titleEntry"].bind('<KeyRelease>', updateSummary)
     addButton = ttk.Button(main, text="Add a new event", command=addEvent)
-    addButton.grid()
+    addButton.grid(row=1, column=0)
     notebook.add(main, text="Main")
 
     # let the user clear the calendar
@@ -81,7 +82,7 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> tk.Frame:
             notebook.forget(i)
         logging.debug(f"[Calendar {id_}] User cleared {calendarTitle.get()} calendar")
     clearButton = ttk.Button(main, text="Clear the calendar", command=clearCalendar)
-    clearButton.grid()
+    clearButton.grid(row=2, column=0)
 
     def exportCalendar():
         if (components == []):
@@ -94,6 +95,6 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> tk.Frame:
             calendar.add_component(component)
         export(calendar, notebook)
     exportButton = ttk.Button(main, text="Create calendar", command=exportCalendar)
-    exportButton.grid()
+    exportButton.grid(row=3, column=0)
 
     return notebook
