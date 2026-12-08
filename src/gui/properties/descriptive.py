@@ -18,13 +18,13 @@ NOTE: for every function
 # TODO: put every property object creation in a try catch scope
 # TODO: check that everything is logged well
 
-def makeAttachmentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame :
+def makeAttachmentFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame :
     """
     create a frame for attachment property and a lambda function to get the attachment object
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the attachment object from the user input, None if any error occured
@@ -33,9 +33,9 @@ def makeAttachmentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid)
 
     Returns:
     -------
-    - tk.Frame: the newly created attachment frame (still needs to be grided)
+    - ttk.Frame: the newly created attachment frame (still needs to be grided)
     """
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
     # only entry widget needs to be resized on window resize
     frame.columnconfigure(1, weight=1)
 
@@ -43,7 +43,7 @@ def makeAttachmentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid)
     entry.grid(row=0, column=1)
     entry.grid_remove()
 
-    tooltipLabel = ttk.Label(frame, text=" ? ")
+    tooltipLabel =  ttk.Label(frame, text=" ? ")
     tooltipLabel.grid(row=0, column=2)
     ToolTip(tooltipLabel, msg="Please enter a link to access the document", follow=True)
 
@@ -73,13 +73,13 @@ def makeAttachmentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid)
 
     return frame
 
-def makeCategoriesFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame :
+def makeCategoriesFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame :
     """
     create a frame for categories property and a lambda function to get the Categories object
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Categories object from the user input, None if any error occured
@@ -88,10 +88,10 @@ def makeCategoriesFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid)
 
     Returns:
     -------
-    - tk.Frame: the newly created categories frame (still needs to be grided)
+    - ttk.Frame: the newly created categories frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
     listbox = tk.Listbox(
         frame,
@@ -117,13 +117,13 @@ def makeCategoriesFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid)
 
     return frame
 
-def makeClassificationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeClassificationFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for classification property and a lambda function to get the Classification object
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Classification object from the user input, None if any error occured
@@ -132,11 +132,11 @@ def makeClassificationFrame(root: tk.Frame, propertyHolder: dict, componentId: u
 
     Returns:
     -------
-    - tk.Frame: the newly created classification frame (still needs to be grided)
+    - ttk.Frame: the newly created classification frame (still needs to be grided)
     """
 
     # main frame
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
     # display all the categories
     placeholder = "Choose a classification"
@@ -188,13 +188,13 @@ def makeClassificationFrame(root: tk.Frame, propertyHolder: dict, componentId: u
 
 # TODO: check if it works
 # TODO: add logging
-def makeCommentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeCommentFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for comment property and a lambda function to get the Comment object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Comment object from the user input, None if any error occured
@@ -203,13 +203,13 @@ def makeCommentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) ->
 
     Returns:
     -------
-    - tk.Frame: the newly created comment frame (still needs to be grided)
+    - ttk.Frame: the newly created comment frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
     frame.columnconfigure(1, weight=1)
 
-    label = tk.Label(frame, text="Comment: ")
+    label = ttk.Label(frame, text="Comment: ")
     label.grid(row=0, column=0)
 
     textWidget = tk.Text(frame)
@@ -260,13 +260,13 @@ def makeCommentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) ->
     return frame
 
 # FIXME: when resized, the second column could disappear below the first one
-def makeDescriptionFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeDescriptionFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for description property and a lambda function to get the Description object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Description object from the user input, None if any error occured
@@ -275,10 +275,10 @@ def makeDescriptionFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid
 
     Returns:
     -------
-    - tk.Frame: the newly created description frame (still needs to be grided)
+    - ttk.Frame: the newly created description frame (still needs to be grided)
     """
 
-    frame = tk.LabelFrame(root, text="Description")
+    frame = ttk.LabelFrame(root, text="Description")
 
     textWidget = tk.Text(
         frame,
@@ -331,13 +331,13 @@ def makeDescriptionFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid
 
     return frame
 
-def makeGeoFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeGeoFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for geo property and a lambda function to get the Geo object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Geo object from the user input, None if any error occured
@@ -346,10 +346,10 @@ def makeGeoFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.
 
     Returns:
     -------
-    - tk.Frame: the newly created geo frame (still needs to be grided)
+    - ttk.Frame: the newly created geo frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
     def checkLat(value):
         return bool(re.match(r"(^(\+|-)?(([0-9]|[1-8][0-9]|(90))(\.[0-9]{,6})?|)?)$", value))
@@ -367,7 +367,7 @@ def makeGeoFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.
     )
     latSpinbox.grid(row=1, column=1)
 
-    sep = tk.Label(frame, text=" ; ")
+    sep = ttk.Label(frame, text=" ; ")
     sep.grid(row=1, column=2)
 
     longSpinbox = ttk.Spinbox(
@@ -401,13 +401,13 @@ def makeGeoFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.
 
     return frame
 
-def makeLocationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeLocationFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for location property and a lambda function to get the Location object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Location object from the user input, None if any error occured
@@ -416,13 +416,13 @@ def makeLocationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
 
     Returns:
     -------
-    - tk.Frame: the newly created location frame (still needs to be grided)
+    - ttk.Frame: the newly created location frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
     frame.columnconfigure(1, weight=1)
 
-    label = tk.Label(frame, text="Location: ")
+    label = ttk.Label(frame, text="Location: ")
     label.grid(row=0, column=0)
 
     entry = tk.Entry(frame)
@@ -471,13 +471,13 @@ def makeLocationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
 
     return frame
 
-def makePercentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame :
+def makePercentFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame :
     """
     create a frame for percent property and a lambda function to get the Percent object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Percent object from the user input, None if any error occured
@@ -486,12 +486,12 @@ def makePercentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) ->
 
     Returns:
     -------
-    - tk.Frame: the newly created percent frame (still needs to be grided)
+    - ttk.Frame: the newly created percent frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
-    label = tk.Label(frame, text="Completed at ")
+    label = ttk.Label(frame, text="Completed at ")
     label.grid(row=0, column=0)
 
     def checkPercent(value):
@@ -523,13 +523,13 @@ def makePercentFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) ->
 
     return frame
 
-def makePriorityFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makePriorityFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for priority property and a lambda function to get the Priority object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Priority object from the user input, None if any error occured
@@ -538,12 +538,12 @@ def makePriorityFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
 
     Returns:
     -------
-    - tk.Frame: the newly created priority frame (still needs to be grided)
+    - ttk.Frame: the newly created priority frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
-    tk.Label(frame, text="Priority level: ").grid(row=0, column=0)
+    ttk.Label(frame, text="Priority level: ").grid(row=0, column=0)
     priority = tk.StringVar(value="")
     spinbox = ttk.Spinbox(
         frame,
@@ -570,13 +570,13 @@ def makePriorityFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
 
     return frame
 
-def makeResourceFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeResourceFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for resources property and a lambda function to get the Resources object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Resources object from the user input, None if any error occured
@@ -585,11 +585,11 @@ def makeResourceFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
 
     Returns:
     -------
-    - tk.Frame: the newly created resources frame (still needs to be grided)
+    - ttk.Frame: the newly created resources frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
-    label = tk.Label(frame, text="Required resources")
+    frame = ttk.Frame(root)
+    label = ttk.Label(frame, text="Required resources")
     label.grid(row=0, column=0, columnspan=2)
     frame.columnconfigure(0, weight=1)
 
@@ -655,13 +655,13 @@ def makeResourceFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
 
     return frame
 
-def makeStatusFrame(root: tk.Frame, propertyHolder: dict, componentType: str, componentId: uuid) -> tk.Frame:
+def makeStatusFrame(root: ttk.Frame, propertyHolder: dict, componentType: str, componentId: uuid) -> ttk.Frame:
     """
     create a frame for status property and a lambda function to get the Status object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Status object from the user input, None if any error occured
@@ -670,15 +670,15 @@ def makeStatusFrame(root: tk.Frame, propertyHolder: dict, componentType: str, co
 
     Returns:
     -------
-    - tk.Frame: the newly created status frame (still needs to be grided)
+    - ttk.Frame: the newly created status frame (still needs to be grided)
     """
     if (componentType not in ["event", "journal", "todo"]):
         logging.error(f"[Component {componentId}] {componentType} is not a valid component, please choose between event, todo and journal.")
         raise Exception(f"[Component {componentId}] {componentType} is not a valid component, please choose between event, todo and journal.")
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
-    label = tk.Label(frame, text="Status: ")
+    label = ttk.Label(frame, text="Status: ")
     label.grid(row=0, column=0)
 
     combobox = ttk.Combobox(
@@ -705,13 +705,13 @@ def makeStatusFrame(root: tk.Frame, propertyHolder: dict, componentType: str, co
 
     return frame
 
-def makeSummaryFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
+def makeSummaryFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
     """
     create a frame for summary property and a lambda function to get the Summary object with propertyHolder["getValue"]()
 
     Params:
     ------
-    - root: tk.Frame
+    - root: ttk.Frame
         frame in which the newly created frame will be contained
     - propertyHolder: dict
         dictionnary that will hold a lambda function which returns the Summary object from the user input, None if any error occured
@@ -720,13 +720,13 @@ def makeSummaryFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) ->
 
     Returns:
     -------
-    - tk.Frame: the newly created summary frame (still needs to be grided)
+    - ttk.Frame: the newly created summary frame (still needs to be grided)
     """
 
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
     frame.columnconfigure(1, weight=1)
 
-    label = ttk.Label(frame, text="Title: ")
+    label =  ttk.Label(frame, text="Title: ")
     label.grid(row=0, column=0)
 
     entry = ttk.Entry(frame)

@@ -3,7 +3,7 @@
 from src.backend.properties.datetime import Duration, Freebusytime
 from src.backend.properties.descriptive import Attachment, Categories, Classification, Comment, Description, Geo, Location, Percent, Priority, Resources, Status, Summary
 # from src.backend.properties.recurrence import Rrule
-from src.backend.properties.relationship import Atttendee, Contact, Organizer, Url, Uid
+from src.backend.properties.relationship import Attendee, Contact, Organizer, Url, Uid
 # from src.backend.properties.timezone import *
 from src.backend.datatypes import MyDateTime
 
@@ -29,7 +29,7 @@ class Vevent(Component):
         title: Summary = None,
         transp: Transparency = None,
         attach: [Attachment] = None,
-        attendee: [Atttendee] = None,
+        attendee: [Attendee] = None,
         categories: Categories = None,
         comment: [Comment] = None,
         contact: [Contact] = None,

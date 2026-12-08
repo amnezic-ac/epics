@@ -27,7 +27,7 @@ def makeRruleFrame(root, time_included: bool = True):
         mandatoryFrame.rowconfigure(row, weight=1)
     for col in range (6):
         mandatoryFrame.columnconfigure(col, weight=1)
-    tk.Label(mandatoryFrame, text="Frequency ").grid(row=0, column=0, sticky=tk.W)
+    ttk.Label(mandatoryFrame, text="Frequency ").grid(row=0, column=0, sticky=tk.W)
     freqValue = tk.StringVar(value="")
     frequencyCombobox = ttk.Combobox(
         mandatoryFrame,
@@ -48,7 +48,7 @@ def makeRruleFrame(root, time_included: bool = True):
     ttk.Label(mandatoryFrame, text="Interval").grid(row=1, column=0, sticky=tk.W)
     intervalSpinbox.grid(row=1, column=1, columnspan=5, sticky=tk.W)
 
-    tk.Label(mandatoryFrame, text="Repeat ").grid(row=0, column=2, rowspan=2, columnspan=4, sticky=tk.NW)
+    ttk.Label(mandatoryFrame, text="Repeat ").grid(row=0, column=2, rowspan=2, columnspan=4, sticky=tk.NW)
     repeatCombobox = ttk.Combobox(
         mandatoryFrame,
         values = ["until", "for", "undetermined"],
@@ -64,7 +64,7 @@ def makeRruleFrame(root, time_included: bool = True):
     untilCalendar._top_cal.lift()
 
     countValue = tk.IntVar(value=0)
-    countLabel = ttk.Label(mandatoryFrame, text=" times")
+    countLabel =  ttk.Label(mandatoryFrame, text=" times")
     countSpinbox = ttk.Spinbox(mandatoryFrame, from_=0, increment=1, width=3, justify=tk.RIGHT, textvariable=countValue)
 
     repetitionType = tk.StringVar(value="undetermined")
@@ -148,7 +148,7 @@ def makeRruleFrame(root, time_included: bool = True):
 
     return frame, valueHolder
 
-# def makeByXxxFrame(root: tk.Frame, userChoice: str) -> tk.Listbox :
+# def makeByXxxFrame(root: ttk.Frame, userChoice: str) -> tk.Listbox :
 #     xxx = ""
 #     match userChoice:
 #         case "day number of the month":
@@ -187,7 +187,7 @@ def makeRruleFrame(root, time_included: bool = True):
 # 
 #     listbox = tk.Listbox(frame, listvariable=tk.Variable(value=choices), height=5, selectmode="multiple")
 #     listbox.pack(side="left")
-#     ttk.Label(frame, text=configuration["rrule"][f"{xxx}"]["label"]).pack(side="right")
+#      ttk.Label(frame, text=configuration["rrule"][f"{xxx}"]["label"]).pack(side="right")
 # 
 #     result = {
 #         "frame": frame,
@@ -197,12 +197,12 @@ def makeRruleFrame(root, time_included: bool = True):
 # 
 #     return result
 # 
-# def makeRuleFrame(root: tk.Frame, freq: str, removable: bool = True, remaining: int = 0):
+# def makeRuleFrame(root: ttk.Frame, freq: str, removable: bool = True, remaining: int = 0):
 #     frame = ttk.Frame(root)
 #     frame.rowconfigure(1)
 #     for i in range (5):
 #         frame.columnconfigure(i, weight=1)
-#     ttk.Label(frame, text="Rule: ").grid(row=0, column=0, sticky=tk.W)
+#      ttk.Label(frame, text="Rule: ").grid(row=0, column=0, sticky=tk.W)
 # 
 #     choices = None
 #     match freq:

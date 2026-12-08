@@ -1,6 +1,6 @@
 from src.backend.properties.property import *
 
-class Atttendee(Property):
+class Attendee(Property):
     # un peu plus complexe que ça (3.8.4.1)
 
     def __init__(self, name: str, cutypeparam: str = None, memberparam: str = None, roleparam: str = None, parstatparam: str = None, rsvpparam: bool = None, deltoparam: str = None, delfromparam: str = None, sentbyparam: str = None, cnparam: str = None, dirparam: str = None, languageparam: str = None):

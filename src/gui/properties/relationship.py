@@ -1,11 +1,11 @@
 from src.gui.imports import *
-from src.backend.properties.relationship import Atttendee, Organizer, Url
+from src.backend.properties.relationship import Attendee, Organizer, Url
 
 # TODO: work on how to use cal-addresses
 def makeAttendeeFrame(root, eventType: str):
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
 
-    label = tk.Label(frame, text=f"Attendees: ")
+    label = ttk.Label(frame, text=f"Attendees: ")
     label.pack(side="left")
     listbox = tk.Listbox(
         frame,
@@ -19,7 +19,7 @@ def makeAttendeeFrame(root, eventType: str):
 
     listbox.pack()
 
-    # parameterFrame = tk.Frame(root)
+    # parameterFrame = ttk.Frame(root)
     # cutypeFrame, cutypeDict = makeCutypeFrame(parameterFrame)
     # cutypeFrame.pack()
     # memberFrame, memberDict = makeMemberFrame(parameterFrame)
@@ -59,7 +59,7 @@ def makeAttendeeFrame(root, eventType: str):
 def makeOrganizerFrame(root):
     frame = ttk.Frame(root)
 
-    label = ttk.Label(frame, text="Organizer: ")
+    label =  ttk.Label(frame, text="Organizer: ")
     label.pack(side="left")
 
     value = tk.StringVar(value="")
@@ -77,10 +77,10 @@ def makeOrganizerFrame(root):
 
     return frame, value
 
-def makeURLFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
-    frame = tk.Frame(root)
+def makeURLFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
+    frame = ttk.Frame(root)
 
-    tk.Label(frame, text="URL: ").grid(row=0, column=0)
+    ttk.Label(frame, text="URL: ").grid(row=0, column=0)
     value = tk.StringVar(value="")
     entry = tk.Entry(frame, textvariable=value)
     entry.grid(row=0, column=1)

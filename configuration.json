@@ -6,7 +6,8 @@
         "endtype": "datetime",
         "event": {
             "open-opt": true
-        }
+        },
+        "style": "classic"
     },
     "categories": {
         "choices": [

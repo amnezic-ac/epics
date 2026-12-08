@@ -4,7 +4,7 @@ import tkinter as tk
 from src.backend.parameters import *
 from src.utils import configuration, logging
 
-def makeAlternativeRepresentationFrame(root: tk.Frame, valueHolder: dict, propertyName) -> tk.Frame:
+def makeAlternativeRepresentationFrame(root: ttk.Frame, valueHolder: dict, propertyName) -> ttk.Frame:
     frame = ttk.Frame(root)
 
     altrepText = tk.Text(
@@ -38,8 +38,8 @@ def makeAlternativeRepresentationFrame(root: tk.Frame, valueHolder: dict, proper
 
     return frame
 
-def makeCommonNameFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
-    frame = ttk.Labelframe(root, text="Common name")
+def makeCommonNameFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
+    frame =  ttk.Labelframe(root, text="Common name")
 
     entry = ttk.Entry(
         frame,
@@ -56,8 +56,8 @@ def makeCommonNameFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
 
     return frame
 
-def makeCutypeFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
-    frame = ttk.Labelframe(root, text="Who is the calendar user ?")
+def makeCutypeFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
+    frame =  ttk.Labelframe(root, text="Who is the calendar user ?")
 
     cutype = tk.StringVar()
     combobox = ttk.Combobox(
@@ -102,8 +102,8 @@ def makeCutypeFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
 
     return frame
 
-def makeFreeBusyTimeFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
-    frame = ttk.LabelFrame(root, text="Free or busy ?")
+def makeFreeBusyTimeFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
+    frame =  ttk.LabelFrame(root, text="Free or busy ?")
 
     combobox = ttk.Combobox(
         frame,
@@ -152,8 +152,8 @@ def makeFreeBusyTimeFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
 
     return frame
 
-def makeLanguageFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
-    frame = tk.Frame(root)
+def makeLanguageFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
+    frame = ttk.Frame(root)
 
     combobox = ttk.Combobox(
         frame,
@@ -178,11 +178,11 @@ def makeLanguageFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
 
     return frame
 
-def makePartstatFrame(root: tk.Frame, componentType: str, valueHolder: dict) -> tk.Frame :
+def makePartstatFrame(root: ttk.Frame, componentType: str, valueHolder: dict) -> ttk.Frame :
     if (not componentType in ["event", "todo", "journal"]):
         raise Exception(f"{componentType} is invalid component type, should be \"event\", \"todo\" or \"journal\"")
 
-    frame = ttk.LabelFrame(root, text="Participation status")
+    frame =  ttk.LabelFrame(root, text="Participation status")
 
     combobox = ttk.Combobox(
         frame,
@@ -201,14 +201,14 @@ def makePartstatFrame(root: tk.Frame, componentType: str, valueHolder: dict) -> 
 
     return frame
 
-def makeRelationshipFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame :
+def makeRelationshipFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame :
     """
         This parameter can be specified on a property that
         references another related calendar.  The parameter specifies the
         hierarchical relationship type of the calendar component
         referenced by the property.
     """
-    frame = ttk.LabelFrame(root, text="Relationship")
+    frame =  ttk.LabelFrame(root, text="Relationship")
 
     combobox = ttk.Combobox(
         frame,
@@ -252,8 +252,8 @@ def makeRelationshipFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame :
 
     return frame
 
-def makeRoleFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
-    frame = ttk.LabelFrame(root, text="Role")
+def makeRoleFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
+    frame =  ttk.LabelFrame(root, text="Role")
 
     combobox = ttk.Combobox(
         frame,
@@ -297,8 +297,8 @@ def makeRoleFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame:
 
     return frame
 
-def makeRsvpFrame(root: tk.Frame, valueHolder: dict) -> tk.Frame :
-    frame = tk.LabelFrame(root, text="RSVP")
+def makeRsvpFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame :
+    frame =  ttk.LabelFrame(root, text="RSVP")
 
     combobox = ttk.Combobox(
         frame,

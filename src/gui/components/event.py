@@ -10,10 +10,10 @@ from src.gui.properties.relationship import makeAttendeeFrame, makeOrganizerFram
 from src.backend.datatypes import MyDateTime
 
 
-def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
+def makeEventFrame(root: ttk.Frame, eventHolder: dict, calId: uuid) -> ttk.Frame:
     id_ = uuid.uuid4()
     logging.debug(f"[Event {id_}] User opened a new event frame from {calId} calendar")
-    frame = tk.Frame(root)
+    frame = ttk.Frame(root)
     for i in range(6):
         frame.columnconfigure(i, weight=1)
     propertiesHolder = {}
@@ -71,7 +71,7 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
         timestate.set(actual)
     toggleTime()
 
-    timeButton = tk.Button(frame, textvariable=timestateText, command=toggleTime)
+    timeButton = ttk.Button(frame, textvariable=timestateText, command=toggleTime)
     timeButton.grid(row=4, column=3)
 
     # location and priority
@@ -95,7 +95,7 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
     descriptionFrame.grid(row=8, column=0, columnspan=5, sticky=(tk.W))
 
     # optional
-    hiddableFrame = tk.Frame(frame)
+    hiddableFrame = ttk.Frame(frame)
     for i in range (6):
         hiddableFrame.columnconfigure(i, weight=1)
     optionState = tk.BooleanVar(value=configuration["general"]["event"]["open-opt"])
@@ -130,14 +130,14 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
     # resourcesFrame.grid(row=15, column=0)
     hiddableFrame.grid(row=10, column=0, columnspan=6, sticky="nsew")
 
-    toggleFrameButton = tk.Button(
+    toggleFrameButton = ttk.Button(
         frame,
         text="Show more details" if not optionState.get() else "Show less details",
         command=toggleHiddableFrame
     )
     toggleFrameButton.grid(row=16, column=3)
 
-    cancelButton = tk.Button(frame, text="Cancel")
+    cancelButton = ttk.Button(frame, text="Cancel", style="Irreversible.TButton")
     cancelButton.grid(row=16, column=1)
     def createEvent():
         logging.debug(f"[Event {id_}] User clicked on confirm or modify button")
@@ -184,7 +184,7 @@ def makeEventFrame(root: tk.Frame, eventHolder: dict, calId: uuid) -> tk.Frame:
             logging.error(f"[Event {id_}] Unable to create {id_} event")
             return None
     eventHolder["getValue"] = createEvent
-    confirmButton = tk.Button(frame, text="Check the event")
+    confirmButton = ttk.Button(frame, text="Check the event")
     confirmButton.grid(row=16, column=5)
 
     return frame

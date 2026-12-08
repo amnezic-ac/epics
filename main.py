@@ -2,6 +2,7 @@
 from src.gui.imports import *
 from src.gui.components import calendar
 from src.utils import exportConfigToJSONFile
+from src.gui.style import loadThemes
 
 # for testing only
 ##################
@@ -10,6 +11,9 @@ def main():
     logging.debug(f"New session activated")
 
     root = tk.Tk()
+    # style.theme_use(configuration["general"]["style"])
+    style = loadThemes(root)
+    style.theme_use("MyTheme")
 
     root.rowconfigure(0, weight=1)
     root.columnconfigure(0, weight=1)

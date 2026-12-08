@@ -5,10 +5,10 @@ from src.backend.properties.datetime import *
 from src.backend.datatypes import *
 from TkToolTip import ToolTip
 
-def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
-    frame = tk.Frame(root)
+def makeDurationFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
+    frame = ttk.Frame(root)
 
-    label = tk.Label(frame, text="")
+    label = ttk.Label(frame, text="")
     label.grid(row=0, column=0)
 
     def checkInput(value: str, scale: str) -> bool:
@@ -31,7 +31,7 @@ def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
         validatecommand=(frame.register(checkInput), "%P", "week")
     )
     weekSpinbox.grid(row=0, column=1)
-    weekLabel = tk.Label(frame, text=configuration["duration"]["week-text"])
+    weekLabel = ttk.Label(frame, text=configuration["duration"]["week-text"])
     weekLabel.grid(row=0, column=2)
     daySpinbox = ttk.Spinbox(
         frame,
@@ -43,7 +43,7 @@ def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
         validatecommand=(frame.register(checkInput), "%P", "day")
     )
     daySpinbox.grid(row=0, column=3)
-    dayLabel = tk.Label(frame, text=configuration["duration"]["day-text"])
+    dayLabel = ttk.Label(frame, text=configuration["duration"]["day-text"])
     dayLabel.grid(row=0, column=4)
     hourSpinbox = ttk.Spinbox(
         frame,
@@ -55,7 +55,7 @@ def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
         validatecommand=(frame.register(checkInput), "%P", "hour")
     )
     hourSpinbox.grid(row=0, column=5)
-    hourLabel = tk.Label(frame, text=configuration["duration"]["hour-text"])
+    hourLabel = ttk.Label(frame, text=configuration["duration"]["hour-text"])
     hourLabel.grid(row=0, column=6)
     minuteSpinbox = ttk.Spinbox(
         frame,
@@ -67,7 +67,7 @@ def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
         validatecommand=(frame.register(checkInput), "%P", "minute")
     )
     minuteSpinbox.grid(row=0, column=7)
-    minuteLabel = tk.Label(frame, text=configuration["duration"]["minute-text"])
+    minuteLabel = ttk.Label(frame, text=configuration["duration"]["minute-text"])
     minuteLabel.grid(row=0, column=8)
     secondSpinbox = ttk.Spinbox(
         frame,
@@ -79,7 +79,7 @@ def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
         validatecommand=(frame.register(checkInput), "%P", "second")
     )
     secondSpinbox.grid(row=0, column=9)
-    secondLabel = tk.Label(frame, text=configuration["duration"]["second-text"])
+    secondLabel = ttk.Label(frame, text=configuration["duration"]["second-text"])
     secondLabel.grid(row=0, column=10)
 
     def addTime():
@@ -127,15 +127,15 @@ def makeDurationFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -
     return frame
 
 # TODO: put default value for start are now and for end its start + default duration
-def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame:
-    frame = tk.Frame(root)
+def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> ttk.Frame:
+    frame = ttk.Frame(root)
     timestamp = datetime.now()
 
     if (typename not in ["start", "end", "created", "completed", "due"]):
         logging.error(f"[Component {componentId}] {typename} is not a valid typename value for datime frame creation (should be \"start\", \"end\", \"created\", \"completed\" or \"due\")")
 
     labeltext = "From " if typename == "start" else ""
-    label = tk.Label(frame, text=labeltext)
+    label = ttk.Label(frame, text=labeltext)
     label.grid(row=0, column=0)
 
     dateEntry = tkc.DateEntry(
@@ -159,7 +159,7 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame
         except:
             return False
 
-    timelabel = tk.Label(frame, text=" at ")
+    timelabel = ttk.Label(frame, text=" at ")
     hour = tk.StringVar(value="0")
     hourSpinbox = ttk.Spinbox(
         frame,
@@ -172,7 +172,7 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame
         validate="key", # this line and the one below ensure that what is typed in the keyboard is a valid value
         validatecommand=(frame.register(lambda t: validateSpinboxInputWhenKey(23, t)), "%P")
     )
-    hourLabel = tk.Label(frame, text="h ")
+    hourLabel = ttk.Label(frame, text="h ")
     minute = tk.StringVar(value="0")
     minuteSpinbox = ttk.Spinbox(
         frame,
@@ -185,7 +185,7 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame
         validate="key",
         validatecommand=(frame.register(lambda t: validateSpinboxInputWhenKey(59, t)), "%P")
     )
-    minuteLabel = tk.Label(frame, text="m ")
+    minuteLabel = ttk.Label(frame, text="m ")
     second = tk.StringVar(value="0")
     secondSpinbox = ttk.Spinbox(
         frame,
@@ -198,7 +198,7 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame
         validate="key",
         validatecommand=(frame.register(lambda t: validateSpinboxInputWhenKey(59, t)), "%P")
     )
-    secondLabel = tk.Label(frame, text="s")
+    secondLabel = ttk.Label(frame, text="s")
 
     # let a datetime got time or not
     state = tk.BooleanVar(value=configuration["general"]["timestate"])
@@ -243,10 +243,10 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> tk.Frame
 
     return frame
 
-def makeTranspFrame(root: tk.Frame, valueHolder: dict, componentId: uuid) -> tk.Frame:
-    frame = tk.Frame(root)
+def makeTranspFrame(root: ttk.Frame, valueHolder: dict, componentId: uuid) -> ttk.Frame:
+    frame = ttk.Frame(root)
 
-    label = tk.Label(frame, text="Transparency: ")
+    label = ttk.Label(frame, text="Transparency: ")
     label.grid(row=0, column=0)
 
     value = tk.StringVar(value=configuration["transparency"]["choices"][0])
@@ -275,8 +275,8 @@ def makeTranspFrame(root: tk.Frame, valueHolder: dict, componentId: uuid) -> tk.
 
     return frame
 
-def makeFreeBusyFrame(root: tk.Frame, propertyHolder: dict, componentId: uuid) -> tk.Frame:
-    frame = tk.Frame(root)
+def makeFreeBusyFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -> ttk.Frame:
+    frame = ttk.Frame(root)
 
     propertiesHolder = {}
 

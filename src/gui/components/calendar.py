@@ -27,7 +27,7 @@ def export(calendar: Calendar, notebook):
         logging.warning(f"[Calendar {calendar.uid}] Save operation cancelled.")
 
 
-def makeCalendarFrame(root: tk.frame, holder: dict) -> tk.Frame:
+def makeCalendarFrame(root: tk.frame, holder: dict) -> ttk.Frame:
     id_ = uuid.uuid4()
     logging.debug(f"[Calendar {id_}] User opened a calendar creation frame")
     notebook = ttk.Notebook(root)
@@ -35,11 +35,11 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> tk.Frame:
     components = []
 
     # frame that will contain feature buttons
-    main = tk.Frame(notebook)
+    main = ttk.Frame(notebook)
     main.columnconfigure(0, weight=1)
 
     # frame for letting the user type the calendar name
-    calendarTitleFrame = ttk.LabelFrame(main, text="Calendar name")
+    calendarTitleFrame =  ttk.LabelFrame(main, text="Calendar name")
     calendarTitle = tk.StringVar()
     calendarTitleEntry = ttk.Entry(calendarTitleFrame, textvariable=calendarTitle)
     calendarTitleEntry.grid()
