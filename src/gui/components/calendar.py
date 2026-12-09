@@ -27,7 +27,7 @@ def export(calendar: Calendar, notebook):
         logging.warning(f"[Calendar {calendar.uid}] Save operation cancelled.")
 
 
-def makeCalendarFrame(root: tk.frame, holder: dict) -> ttk.Frame:
+def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
     id_ = uuid.uuid4()
     logging.debug(f"[Calendar {id_}] User opened a calendar creation frame")
     notebook = ttk.Notebook(root)
@@ -58,7 +58,7 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> ttk.Frame:
         def updateSummary(event):
             notebook.tab(eventFrame, text=eventHolder["titleEntry"].get())
         eventHolder["titleEntry"].bind('<KeyRelease>', updateSummary)
-    addButton = ttk.Button(main, text="Add a new event", command=addEvent)
+    addButton = ttk.Button(main, text="Add a new event", command=addEvent, takefocus=False)
     addButton.grid(row=1, column=0)
     notebook.add(main, text="Main")
 
@@ -81,7 +81,7 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> ttk.Frame:
         for i in range(len(tabs)-1, 0, -1):
             notebook.forget(i)
         logging.debug(f"[Calendar {id_}] User cleared {calendarTitle.get()} calendar")
-    clearButton = ttk.Button(main, text="Clear the calendar", command=clearCalendar)
+    clearButton = ttk.Button(main, text="Clear the calendar", command=clearCalendar, takefocus=False, style="Irreversible.TButton")
     clearButton.grid(row=2, column=0)
 
     def exportCalendar():
@@ -94,7 +94,7 @@ def makeCalendarFrame(root: tk.frame, holder: dict) -> ttk.Frame:
             # the component does not have any categories
             calendar.add_component(component)
         export(calendar, notebook)
-    exportButton = ttk.Button(main, text="Create calendar", command=exportCalendar)
+    exportButton = ttk.Button(main, text="Create calendar", command=exportCalendar, takefocus=False)
     exportButton.grid(row=3, column=0)
 
     return notebook

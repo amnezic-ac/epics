@@ -71,7 +71,7 @@ def makeEventFrame(root: ttk.Frame, eventHolder: dict, calId: uuid) -> ttk.Frame
         timestate.set(actual)
     toggleTime()
 
-    timeButton = ttk.Button(frame, textvariable=timestateText, command=toggleTime)
+    timeButton = ttk.Button(frame, textvariable=timestateText, command=toggleTime, takefocus=False)
     timeButton.grid(row=4, column=3)
 
     # location and priority
@@ -133,11 +133,12 @@ def makeEventFrame(root: ttk.Frame, eventHolder: dict, calId: uuid) -> ttk.Frame
     toggleFrameButton = ttk.Button(
         frame,
         text="Show more details" if not optionState.get() else "Show less details",
-        command=toggleHiddableFrame
+        command=toggleHiddableFrame,
+        takefocus=False
     )
     toggleFrameButton.grid(row=16, column=3)
 
-    cancelButton = ttk.Button(frame, text="Cancel", style="Irreversible.TButton")
+    cancelButton = ttk.Button(frame, text="Cancel", style="Irreversible.TButton", takefocus=False)
     cancelButton.grid(row=16, column=1)
     def createEvent():
         logging.debug(f"[Event {id_}] User clicked on confirm or modify button")
@@ -184,7 +185,7 @@ def makeEventFrame(root: ttk.Frame, eventHolder: dict, calId: uuid) -> ttk.Frame
             logging.error(f"[Event {id_}] Unable to create {id_} event")
             return None
     eventHolder["getValue"] = createEvent
-    confirmButton = ttk.Button(frame, text="Check the event")
+    confirmButton = ttk.Button(frame, text="Check the event", takefocus=False)
     confirmButton.grid(row=16, column=5)
 
     return frame

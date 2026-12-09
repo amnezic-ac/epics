@@ -14,7 +14,6 @@ def main():
     # style.theme_use(configuration["general"]["style"])
     style = loadThemes(root)
     style.theme_use("MyTheme")
-
     root.rowconfigure(0, weight=1)
     root.columnconfigure(0, weight=1)
 

@@ -82,7 +82,7 @@ def makeCutypeFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
             combobox["values"].append(value.strip().upper())
         else:
             logging.warn(f"User tried to add an empty calendar user type")
-    addButton = ttk.Button(frame, text="Add entry", command=add)
+    addButton = ttk.Button(frame, text="Add entry", command=add, takefocus=False)
     addButton.grid(row=1, column=1, sticky=(tk.W, tk.E))
 
     def remove():
@@ -90,7 +90,7 @@ def makeCutypeFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
         tmp.remove(combobox.get())
         combobox["values"] = tmp
         combobox.set(combobox["values"][0])
-    removeButton = ttk.Button(frame, text="Remove selection", command=remove)
+    removeButton = ttk.Button(frame, text="Remove selection", command=remove, takefocus=False)
     removeButton.grid(row=1, column=0,  sticky=(tk.W, tk.E))
 
     def getCutype():
@@ -129,7 +129,7 @@ def makeFreeBusyTimeFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
             combobox["values"] = tmp
             combobox.set(combobox["values"][-1])
             entry.delete(0, "end")
-    addButton = ttk.Button(frame, text="Add entry", command=add)
+    addButton = ttk.Button(frame, text="Add entry", command=add, takefocus=False)
     addButton.grid(row=1, column=1, sticky=(tk.W, tk.E))
 
     def remove():
@@ -141,7 +141,7 @@ def makeFreeBusyTimeFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
         tmp.remove(value)
         combobox["values"] = tmp
         combobox.set(combobox["values"][0])
-    removeButton = ttk.Button(frame, text="Remove selection", command=remove)
+    removeButton = ttk.Button(frame, text="Remove selection", command=remove, takefocus=False)
     removeButton.grid(row=1, column=0, sticky=(tk.W, tk.E))
 
     def getFBT():
@@ -229,7 +229,7 @@ def makeRelationshipFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame :
             tmp.append(value)
             combobox["values"] = tmp
             combobox.set(value)
-    addButton = ttk.Button(frame, text="Add entry", command=add)
+    addButton = ttk.Button(frame, text="Add entry", command=add, takefocus=False)
     addButton.grid(row=1, column=1, sticky=(tk.W, tk.E))
 
     def remove():
@@ -240,7 +240,7 @@ def makeRelationshipFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame :
             tmp.remove(value)
             combobox["values"] = tmp
             combobox.set(combobox["values"][0])
-    removeButton = ttk.Button(frame, text="Remove selection", command=remove)
+    removeButton = ttk.Button(frame, text="Remove selection", command=remove, takefocus=False)
     removeButton.grid(row=1, column=0, sticky=(tk.W, tk.E))
 
     def getRelationship():
@@ -274,7 +274,7 @@ def makeRoleFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
             tmp.append(value)
             combobox["values"] = tmp
             combobox.set(value)
-    addButton = ttk.Button(frame, text="Add entry", command=add)
+    addButton = ttk.Button(frame, text="Add entry", command=add, takefocus=False)
     addButton.grid(row=1, column=1, sticky=(tk.W, tk.E))
 
     def remove():
@@ -285,7 +285,7 @@ def makeRoleFrame(root: ttk.Frame, valueHolder: dict) -> ttk.Frame:
             tmp.remove(value)
             combobox["values"] = tmp
             combobox.set(combobox["values"][0])
-    removeButton = ttk.Button(frame, text="Remove selection", command=remove)
+    removeButton = ttk.Button(frame, text="Remove selection", command=remove, takefocus=False)
     removeButton.grid(row=1, column=0, sticky=(tk.W, tk.E))
 
     def getRole():
