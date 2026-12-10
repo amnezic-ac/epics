@@ -51,6 +51,9 @@ class Vevent(Component):
                 dttype="end",
                 gotTime=dtstart.gotTime
             )
+        if (not title or title.strip() == ""):
+            raise Exception(f"An event must have a title.")
+        self.summary = title
 
         ### once maximum
         self.classification = classification
@@ -62,7 +65,6 @@ class Vevent(Component):
         self.organizer = organizer
         self.priority = priority
         self.status = status
-        self.summary = title
         self.transp = transp
 
         ### may occur more than once

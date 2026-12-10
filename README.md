@@ -14,6 +14,44 @@ Ce projet est un projet personnel qui ne cherche pas à rivaliser avec les géan
 
 ### TODO
 Voici la liste des fonctionnalités ou correctifs qui sont prévus pour les futures versions:
+- core:
+    * descriptive:
+        - [ ] attachment
+        - [x] categories
+        - [x] classification
+        - [x] comment
+        - [x] description
+        - [x] geographic position
+        - [x] location
+        - [x] percent-complete
+        - [x] priority
+        - [ ] resources
+        - [x] status
+        - [x] summary
+    * datetime:
+        - [ ] completed
+        - [x] dtend
+        - [x] dtstart
+        - [x] duration
+        - [x] freebusy time
+        - [x] transparency
+    * timezone:
+        - [ ] identifier
+        - [ ] name
+        - [ ] offset from
+        - [ ] offset to
+        - [ ] tzid url
+    * relation:
+        - [ ] attendee
+        - [ ] contact
+        - [ ] organizer
+        - [ ] recurid
+        - [ ] related to
+        - [ ] url
+    * recurrence:
+        - [ ] exception
+        - [ ] recurrence dt
+        - [ ] rrule
 - fonctionnalités:
     * [ ] mettre en place la personnalisation des textes
     * [ ] mettre en place les différentes langues possibles

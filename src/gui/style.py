@@ -26,7 +26,8 @@ def loadThemes(root: ttk.Frame) -> ttk.Style:
                 "borderwidth": 5, # Width of the border around the outside of the button
                 "highlightthickness": 5,
                 "padding": (10, 5),
-                "justify": "center",
+                "anchor": "center",
+                # "justify": "center",
             },
             "map": {
                 "background": [

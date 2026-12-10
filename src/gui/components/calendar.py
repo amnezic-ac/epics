@@ -6,6 +6,10 @@ from src.backend.components.calendar import Calendar
 import uuid
 from src.utils import logging
 
+# arbitratry value
+MAIN_COLUMNS_COUNT = 3
+MAIN_ROWS_COUNT = 4 * 5
+
 def export(calendar: Calendar, notebook):
     if (not calendar):
         logging.warning(f"[Calendar {calendar.uid}] User attempted to add a None calendar object")
@@ -26,6 +30,19 @@ def export(calendar: Calendar, notebook):
     else:
         logging.warning(f"[Calendar {calendar.uid}] Save operation cancelled.")
 
+def addEvent(notebook, id_, calendarTitle, components):
+    logging.debug(f"[Calendar {id_}] User began to add an event to {calendarTitle.get()} calendar")
+    eventHolder = {}
+    eventFrame = makeEventFrame(notebook, eventHolder, id_)
+    notebook.add(eventFrame, text="New event")
+    components.append(eventHolder)
+    # redirect automatically the user to the new frame
+    notebook.select(eventFrame)
+    # let the tab title update in real time
+    def updateSummary(event):
+        notebook.tab(eventFrame, text=eventHolder["titleEntry"].get())
+    eventHolder["titleEntry"].bind('<KeyRelease>', updateSummary)
+
 
 def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
     id_ = uuid.uuid4()
@@ -36,30 +53,22 @@ def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
 
     # frame that will contain feature buttons
     main = ttk.Frame(notebook)
-    main.columnconfigure(0, weight=1)
+    for i in range(MAIN_COLUMNS_COUNT):
+        main.columnconfigure(i, weight=1, uniform="cols")
+    for i in range(MAIN_ROWS_COUNT):
+        main.rowconfigure(i, weight=1, uniform="rows")
 
     # frame for letting the user type the calendar name
     calendarTitleFrame =  ttk.LabelFrame(main, text="Calendar name")
+    calendarTitleFrame.columnconfigure(0, weight=1)
     calendarTitle = tk.StringVar()
     calendarTitleEntry = ttk.Entry(calendarTitleFrame, textvariable=calendarTitle)
-    calendarTitleEntry.grid()
-    calendarTitleFrame.grid(row=0, column=0)
+    calendarTitleEntry.grid(sticky="nsew")
+    calendarTitleFrame.grid(row=0, column=1, sticky="nsew")
 
     # let the user open a new event
-    def addEvent():
-        logging.debug(f"[Calendar {id_}] User began to add an event to {calendarTitle.get()} calendar")
-        eventHolder = {}
-        eventFrame = makeEventFrame(notebook, eventHolder, id_)
-        notebook.add(eventFrame, text="New event")
-        components.append(eventHolder)
-        # redirect automatically the user to the new frame
-        notebook.select(eventFrame)
-        # let the tab title update in real time
-        def updateSummary(event):
-            notebook.tab(eventFrame, text=eventHolder["titleEntry"].get())
-        eventHolder["titleEntry"].bind('<KeyRelease>', updateSummary)
-    addButton = ttk.Button(main, text="Add a new event", command=addEvent, takefocus=False)
-    addButton.grid(row=1, column=0)
+    addButton = ttk.Button(main, text="Add a new event", command=lambda: addEvent(notebook, id_, calendarTitle, components), takefocus=False)
+    addButton.grid(row=1, column=1, sticky="nsew")
     notebook.add(main, text="Main")
 
     # let the user clear the calendar
@@ -82,19 +91,20 @@ def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
             notebook.forget(i)
         logging.debug(f"[Calendar {id_}] User cleared {calendarTitle.get()} calendar")
     clearButton = ttk.Button(main, text="Clear the calendar", command=clearCalendar, takefocus=False, style="Irreversible.TButton")
-    clearButton.grid(row=2, column=0)
+    clearButton.grid(row=2, column=1, sticky="nsew")
 
     def exportCalendar():
-        if (components == []):
-            logging.warn(f"[Calendar {id_}] User tried to export an empty calendar")
-            return None
         calendar = Calendar(id_)
         for holder in components:
             component = holder["getValue"]()
             # the component does not have any categories
-            calendar.add_component(component)
+            if (component):
+                calendar.add_component(component)
+        if (calendar.components == []):
+            logging.warn(f"[Calendar {id_}] User tried to export an empty calendar")
+            return None
         export(calendar, notebook)
     exportButton = ttk.Button(main, text="Create calendar", command=exportCalendar, takefocus=False)
-    exportButton.grid(row=3, column=0)
+    exportButton.grid(row=3, column=1, sticky="nsew")
 
     return notebook

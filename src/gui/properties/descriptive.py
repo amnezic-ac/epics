@@ -251,7 +251,7 @@ def makeCommentFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) -
             value = value.strip()
             altrep = altrepDict["getValue"]() if state.get() else None
             language = languageDict["getValue"]() if state.get() else None
-            return Summary(value, altrep, language)
+            return Comment(value, altrep, language)
         except:
             logging.debug(f"[Component {componentId}] Unable to create comment object")
             return None
@@ -696,7 +696,6 @@ def makeStatusFrame(root: ttk.Frame, propertyHolder: dict, componentType: str, c
             if (not value or not value.strip()):
                 return None
             status = Status(value.strip())
-            print(status)
             return status
         except:
             logging.debug(f"[Component {componentId}] Unable to create status object")
