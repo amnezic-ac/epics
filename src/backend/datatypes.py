@@ -86,7 +86,8 @@ class MyDateTime():
             case _:
                 result += f"{self.dttype.upper()}"
 
-        result += f";TZID={self.tz}"
+        if (self.gotTime):
+            result += f";TZID={self.tz}"
 
         result += ";VALUE="
         if (self.gotTime):
