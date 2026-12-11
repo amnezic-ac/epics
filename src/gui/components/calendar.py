@@ -39,7 +39,7 @@ def addComponent(notebook, id_, calendarTitle, components, name):
     match name:
         case "event":
             frame = makeEventFrame(notebook, holder, id_)
-        case "todo":
+        case "task":
             frame = makeTodoFrame(notebook, holder, id_)
         case "journal":
             raise Exception(f"Not implemented yet")
@@ -65,8 +65,8 @@ def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
     main = ttk.Frame(notebook)
     for i in range(MAIN_COLUMNS_COUNT):
         main.columnconfigure(i, weight=1, uniform="cols")
-    for i in range(MAIN_ROWS_COUNT):
-        main.rowconfigure(i, weight=1, uniform="rows")
+    # for i in range(MAIN_ROWS_COUNT):
+    #     main.rowconfigure(i, weight=1, uniform="rows")
 
     # frame for letting the user type the calendar name
     calendarTitleFrame =  ttk.LabelFrame(main, text="Calendar name")
@@ -78,8 +78,12 @@ def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
 
     # let the user open a new event
     # addButton = ttk.Button(main, text="Add a new event", command=lambda: addEvent(notebook, id_, calendarTitle, components), takefocus=False)
-    addButton = ttk.Button(main, text="Add a new event", command=lambda: addComponent(notebook, id_, calendarTitle, components, "event"), takefocus=False)
-    addButton.grid(row=1, column=1, sticky="nsew")
+    eventButton = ttk.Button(main, text="Add a new event", command=lambda: addComponent(notebook, id_, calendarTitle, components, "event"), takefocus=False)
+    eventButton.grid(row=1, column=1, sticky="nsew")
+    todoButton = ttk.Button(main, text="Add a new task", command=lambda: addComponent(notebook, id_, calendarTitle, components, "task"), takefocus=False)
+    todoButton.grid(row=2, column=1, sticky="nsew")
+
+
     notebook.add(main, text="Main")
 
     # let the user clear the calendar
@@ -102,7 +106,7 @@ def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
             notebook.forget(i)
         logging.debug(f"[Calendar {id_}] User cleared {calendarTitle.get()} calendar")
     clearButton = ttk.Button(main, text="Clear the calendar", command=clearCalendar, takefocus=False, style="Irreversible.TButton")
-    clearButton.grid(row=2, column=1, sticky="nsew")
+    clearButton.grid(row=7, column=1, sticky="nsew")
 
     def exportCalendar():
         calendar = Calendar(id_)
@@ -116,6 +120,6 @@ def makeCalendarFrame(root: tk.Frame, holder: dict) -> ttk.Frame:
             return None
         export(calendar, notebook)
     exportButton = ttk.Button(main, text="Create calendar", command=exportCalendar, takefocus=False)
-    exportButton.grid(row=3, column=1, sticky="nsew")
+    exportButton.grid(row=8, column=1, sticky="nsew")
 
     return notebook

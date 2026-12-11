@@ -12,7 +12,7 @@ def loadThemes(root: ttk.Frame) -> ttk.Style:
             "configure": {  # fixed configuration
                 # "background": "#6d05b7",
                 "background": "#e1f4f1",
-                "foreground": "black",
+                "foreground": "purple",
                 "font": ("Segoe UI", 10),
             },
             "map": { # dynamic configuration
@@ -22,7 +22,7 @@ def loadThemes(root: ttk.Frame) -> ttk.Style:
         "TButton": {
             "configure": {
                 "background": "white",
-                "foreground": "black",
+                "foreground": "purple",
                 "borderwidth": 5, # Width of the border around the outside of the button
                 "highlightthickness": 5,
                 "padding": (10, 5),
@@ -34,7 +34,7 @@ def loadThemes(root: ttk.Frame) -> ttk.Style:
                     ("active", "black"),
                 ],
                 "foreground": [
-                    ("active", "white"),
+                    ("active", "purple"),
                 ],
                 "font": [
                     ("active", ["Segoe UI", 10, "underline"])

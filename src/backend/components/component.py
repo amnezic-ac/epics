@@ -24,7 +24,7 @@ class Component():
             if (not value):
                 continue
             if (type(value) is datetime):
-                result += f"{attr.upper()}:{value.strftime("%Y%m%dT%H%M%S")}"
+                result += f"{attr.upper()}:{value.strftime("%Y%m%dT%H%M%SZ")}"
             else:
                 result += f"{str(value)}"
             result += "\n"

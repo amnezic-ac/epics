@@ -53,7 +53,7 @@ class Vtodo(Component):
         self.related = related
         self.resources = resources
         self.rdate = rdate
-        pass
+        self.uid = Uid(hashlib.sha1(text.encode('utf-8')).hexdigest())
 
     def __str__(self):
         return super().__str__("VTODO")
