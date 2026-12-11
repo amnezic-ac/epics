@@ -126,7 +126,6 @@ def makeDurationFrame(root: ttk.Frame, propertyHolder: dict, componentId: uuid) 
 
     return frame
 
-# TODO: put default value for start are now and for end its start + default duration
 def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> ttk.Frame:
     frame = ttk.Frame(root)
     timestamp = datetime.now()
@@ -240,6 +239,64 @@ def makeDtFrame(root, typename: str, valueHolder: dict, componentId) -> ttk.Fram
             logging.error(f"[Component {componentId}] Unable to create the {typename} timestamp")
             return None
     valueHolder[f"{typename}-getDt"] = getDT
+
+    return frame
+
+def makeStartToEnd(root: ttk.Frame, valueHolder: dict, componentId) -> ttk.Frame:
+    frame = ttk.Frame(root)
+
+    for i in range(5):
+        frame.columnconfigure(i, weight=1, uniform="cols")
+    frame.columnconfigure(2, weight=0)
+
+    for i in range(2):
+        frame.rowconfigure(i, weight=1, uniform="rows")
+
+    dtStartFrame = makeDtFrame(frame, "start", valueHolder, componentId)
+    dtStartFrame.grid(row=0, rowspan=2, column=0, columnspan=2, sticky=[tk.E, tk.N])
+
+    dtEndFrame = makeDtFrame(frame, "end", valueHolder, componentId)
+    dtEndFrame.grid(row=0, column=3, columnspan=2, sticky=(tk.W))
+
+    durationFrame = makeDurationFrame(frame, valueHolder, componentId)
+    durationFrame.grid(row=1, column=3, columnspan=2, sticky=(tk.W))
+
+    # let the user choose between datetime and duration
+    endMode = tk.StringVar(value=configuration["general"]["endtype"])
+    def toggleEnd():
+        if (endMode.get() == "datetime"):
+            durationFrame.grid_remove()
+            dtEndFrame.grid()
+        else:
+            durationFrame.grid()
+            dtEndFrame.grid_remove()
+    toggleEnd()
+
+    dtendButton = ttk.Radiobutton(frame, text="to ", value="datetime", variable=endMode, command=toggleEnd)
+    dtendButton.grid(row=0, column=2)
+    durationButton = ttk.Radiobutton(frame, text="for ", value="duration", variable=endMode, command=toggleEnd)
+    durationButton.grid(row=1, column=2)
+
+
+    timestate = tk.BooleanVar(value=configuration["general"]["timestate"])
+    timestateText = tk.StringVar(value="Remove time")
+    def toggleTime():
+        actual = not timestate.get()
+        if (actual):
+            valueHolder["start-addTime"]()
+            valueHolder["end-addTime"]() 
+            valueHolder["addTime"]()
+            timestateText.set("Remove time")
+        else:
+            valueHolder["start-removeTime"]()
+            valueHolder["end-removeTime"]()
+            valueHolder["removeTime"]()
+            timestateText.set("Include time")
+        timestate.set(actual)
+    toggleTime()
+
+    timeButton = ttk.Button(frame, textvariable=timestateText, command=toggleTime, takefocus=False)
+    timeButton.grid(row=4, column=2)
 
     return frame
 

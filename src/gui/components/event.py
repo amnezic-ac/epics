@@ -28,51 +28,8 @@ def makeEventFrame(root: ttk.Frame, eventHolder: dict, calId: uuid) -> ttk.Frame
     classificationFrame.grid(row=0, column=3, columnspan=2, sticky=(tk.E, tk.N))
 
     # start, end and duration
-    dtStartFrame = makeDtFrame(frame, "start", propertiesHolder, id_)
-    dtStartFrame.grid(row=1, rowspan=2, column=0, columnspan=2, sticky=[tk.W, tk.N])
-
-    dtEndFrame = makeDtFrame(frame, "end", propertiesHolder, id_)
-    dtEndFrame.grid(row=1, column=3, columnspan=2, sticky=(tk.E))
-
-    durationFrame = makeDurationFrame(frame, propertiesHolder, id_)
-    durationFrame.grid(row=2, column=3, columnspan=2, sticky=(tk.E))
-
-    # let the user choose between datetime and duration
-    endMode = tk.StringVar(value=configuration["general"]["endtype"])
-    def toggleEnd():
-        if (endMode.get() == "datetime"):
-            durationFrame.grid_remove()
-            dtEndFrame.grid()
-        else:
-            durationFrame.grid()
-            dtEndFrame.grid_remove()
-    toggleEnd()
-
-    dtendButton = ttk.Radiobutton(frame, text="to ", value="datetime", variable=endMode, command=toggleEnd)
-    dtendButton.grid(row=1, column=2)
-    durationButton = ttk.Radiobutton(frame, text="for ", value="duration", variable=endMode, command=toggleEnd)
-    durationButton.grid(row=2, column=2)
-
-
-    timestate = tk.BooleanVar(value=configuration["general"]["timestate"])
-    timestateText = tk.StringVar(value="Remove time")
-    def toggleTime():
-        actual = not timestate.get()
-        if (actual):
-            propertiesHolder["start-addTime"]()
-            propertiesHolder["end-addTime"]() 
-            propertiesHolder["addTime"]()
-            timestateText.set("Remove time")
-        else:
-            propertiesHolder["start-removeTime"]()
-            propertiesHolder["end-removeTime"]()
-            propertiesHolder["removeTime"]()
-            timestateText.set("Include time")
-        timestate.set(actual)
-    toggleTime()
-
-    timeButton = ttk.Button(frame, textvariable=timestateText, command=toggleTime, takefocus=False)
-    timeButton.grid(row=4, column=2)
+    timeFrame = makeStartToEnd(frame, propertiesHolder, id_)
+    timeFrame.grid(row=1, column=0, columnspan=5, sticky="nsew")
 
     # location and priority
     locationFrame = makeLocationFrame(frame, propertiesHolder, id_)

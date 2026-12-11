@@ -1,11 +1,8 @@
-# from src.backend.properties.alarm import *
-# from src.backend.properties.change import *
 from src.backend.properties.datetime import Duration, Freebusytime
 from src.backend.properties.descriptive import Attachment, Categories, Classification, Comment, Description, Geo, Location, Percent, Priority, Resources, Status, Summary
-# from src.backend.properties.recurrence import Rrule
 from src.backend.properties.relationship import Attendee, Contact, Organizer, Url, Uid
-# from src.backend.properties.timezone import *
 from src.backend.datatypes import MyDateTime
+from src.utils import logging
 
 from src.backend.components.component import Component
 from datetime import datetime, timedelta
@@ -44,6 +41,9 @@ class Vevent(Component):
 
         self.dtend = None
         if (type(end) is MyDateTime):
+            if (end.value - dtstart.value < 0):
+                logging.warn(f"User tried to create an event with an end before the start")
+                raise Exception(f"End has to be after the start")
             self.dtend = end
         if (type(end) is Duration):
             self.dtend = MyDateTime(
@@ -52,6 +52,7 @@ class Vevent(Component):
                 gotTime=dtstart.gotTime
             )
         if (not title or title.strip() == ""):
+            logging.warn(f"User tried to create an event without summary property")
             raise Exception(f"An event must have a title.")
         self.summary = title
 
